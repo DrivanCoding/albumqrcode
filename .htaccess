@@ -1,0 +1,19 @@
+<IfModule mod_rewrite.c>
+    Options +FollowSymlinks
+    RewriteEngine On
+
+    # Automatiquement détecter si l'application est dans un sous-dossier
+    RewriteBase /album
+
+    # Vérifier si la requête est pour un fichier ou un dossier existant
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Rediriger tout ce qui reste vers index.php
+    RewriteRule ^(.*)$ index.php/$1 [L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    # Fallback si mod_rewrite n'est pas activé
+    ErrorDocument 404 /index.php
+</IfModule>

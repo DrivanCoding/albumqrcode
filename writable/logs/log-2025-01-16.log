@@ -1,0 +1,667 @@
+INFO - 2025-01-16 13:21:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-16 13:22:43 --> ErrorException: Undefined array key "idService"
+in APPPATH\Views\userview.php on line 88.
+ 1 APPPATH\Views\userview.php(88): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "idService"', 'C:\\laragon\\www\\Gestcouriel\\app\\Views\\userview.php', 88)
+ 2 SYSTEMPATH\View\View.php(228): include('C:\\laragon\\www\\Gestcouriel\\app\\Views\\userview.php')
+ 3 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('userview', [], true)
+ 5 APPPATH\Controllers\UserController.php(27): view('userview', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\UserController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\UserController))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+INFO - 2025-01-16 13:22:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-01-16 13:22:59 --> mysqli_sql_exception: Unknown column 'couriel.idService' in 'on clause' in C:\laragon\www\Gestcouriel\system\Database\MySQLi\Connection.php:306
+Stack trace:
+#0 C:\laragon\www\Gestcouriel\system\Database\MySQLi\Connection.php(306): mysqli->query('SELECT `couriel...', 0)
+#1 C:\laragon\www\Gestcouriel\system\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel...')
+#2 C:\laragon\www\Gestcouriel\system\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel...')
+#3 C:\laragon\www\Gestcouriel\system\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel...', Array, false)
+#4 C:\laragon\www\Gestcouriel\system\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\laragon\www\Gestcouriel\system\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+#6 C:\laragon\www\Gestcouriel\app\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+#7 C:\laragon\www\Gestcouriel\app\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+#8 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(941): App\Controllers\CourielController->index()
+#9 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+#10 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\laragon\www\Gestcouriel\index.php(79): CodeIgniter\CodeIgniter->run()
+#12 {main}
+CRITICAL - 2025-01-16 13:22:59 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\BaseConnection.php on line 647.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 2 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 5 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 6 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-01-16 13:22:59 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 311.
+ 1 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 2 SYSTEMPATH\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 4 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 7 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 8 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+ 9 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+10 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-01-16 13:22:59 --> [Caused by] mysqli_sql_exception: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 306.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(306): mysqli->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 5 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 7 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 8 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 9 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+10 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+11 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ERROR - 2025-01-16 13:23:55 --> mysqli_sql_exception: Unknown column 'couriel.idService' in 'on clause' in C:\laragon\www\Gestcouriel\system\Database\MySQLi\Connection.php:306
+Stack trace:
+#0 C:\laragon\www\Gestcouriel\system\Database\MySQLi\Connection.php(306): mysqli->query('SELECT `couriel...', 0)
+#1 C:\laragon\www\Gestcouriel\system\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel...')
+#2 C:\laragon\www\Gestcouriel\system\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel...')
+#3 C:\laragon\www\Gestcouriel\system\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel...', Array, false)
+#4 C:\laragon\www\Gestcouriel\system\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\laragon\www\Gestcouriel\system\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+#6 C:\laragon\www\Gestcouriel\app\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+#7 C:\laragon\www\Gestcouriel\app\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+#8 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(941): App\Controllers\CourielController->index()
+#9 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+#10 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\laragon\www\Gestcouriel\index.php(79): CodeIgniter\CodeIgniter->run()
+#12 {main}
+CRITICAL - 2025-01-16 13:23:55 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\BaseConnection.php on line 647.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 2 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 5 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 6 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-01-16 13:23:55 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 311.
+ 1 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 2 SYSTEMPATH\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 4 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 7 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 8 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+ 9 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+10 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-01-16 13:23:55 --> [Caused by] mysqli_sql_exception: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 306.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(306): mysqli->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 5 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 7 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 8 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 9 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+10 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+11 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ERROR - 2025-01-16 13:24:48 --> mysqli_sql_exception: Unknown column 'couriel.idService' in 'on clause' in C:\laragon\www\Gestcouriel\system\Database\MySQLi\Connection.php:306
+Stack trace:
+#0 C:\laragon\www\Gestcouriel\system\Database\MySQLi\Connection.php(306): mysqli->query('SELECT `couriel...', 0)
+#1 C:\laragon\www\Gestcouriel\system\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel...')
+#2 C:\laragon\www\Gestcouriel\system\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel...')
+#3 C:\laragon\www\Gestcouriel\system\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel...', Array, false)
+#4 C:\laragon\www\Gestcouriel\system\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\laragon\www\Gestcouriel\system\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+#6 C:\laragon\www\Gestcouriel\app\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+#7 C:\laragon\www\Gestcouriel\app\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+#8 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(941): App\Controllers\CourielController->index()
+#9 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+#10 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\laragon\www\Gestcouriel\index.php(79): CodeIgniter\CodeIgniter->run()
+#12 {main}
+CRITICAL - 2025-01-16 13:24:48 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\BaseConnection.php on line 647.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 2 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 5 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 6 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-01-16 13:24:48 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 311.
+ 1 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 2 SYSTEMPATH\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 4 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 7 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 8 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+ 9 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+10 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-01-16 13:24:48 --> [Caused by] mysqli_sql_exception: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 306.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(306): mysqli->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 5 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 7 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 8 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 9 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+10 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+11 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ERROR - 2025-01-16 13:24:53 --> mysqli_sql_exception: Unknown column 'couriel.idService' in 'on clause' in C:\laragon\www\Gestcouriel\system\Database\MySQLi\Connection.php:306
+Stack trace:
+#0 C:\laragon\www\Gestcouriel\system\Database\MySQLi\Connection.php(306): mysqli->query('SELECT `couriel...', 0)
+#1 C:\laragon\www\Gestcouriel\system\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel...')
+#2 C:\laragon\www\Gestcouriel\system\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel...')
+#3 C:\laragon\www\Gestcouriel\system\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel...', Array, false)
+#4 C:\laragon\www\Gestcouriel\system\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\laragon\www\Gestcouriel\system\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+#6 C:\laragon\www\Gestcouriel\app\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+#7 C:\laragon\www\Gestcouriel\app\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+#8 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(941): App\Controllers\CourielController->index()
+#9 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+#10 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\laragon\www\Gestcouriel\index.php(79): CodeIgniter\CodeIgniter->run()
+#12 {main}
+CRITICAL - 2025-01-16 13:24:53 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\BaseConnection.php on line 647.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 2 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 5 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 6 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-01-16 13:24:53 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 311.
+ 1 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 2 SYSTEMPATH\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 4 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 7 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 8 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+ 9 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+10 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-01-16 13:24:53 --> [Caused by] mysqli_sql_exception: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 306.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(306): mysqli->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 5 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 7 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 8 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 9 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+10 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+11 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ERROR - 2025-01-16 13:25:26 --> mysqli_sql_exception: Unknown column 'couriel.idService' in 'on clause' in C:\laragon\www\Gestcouriel\system\Database\MySQLi\Connection.php:306
+Stack trace:
+#0 C:\laragon\www\Gestcouriel\system\Database\MySQLi\Connection.php(306): mysqli->query('SELECT `couriel...', 0)
+#1 C:\laragon\www\Gestcouriel\system\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel...')
+#2 C:\laragon\www\Gestcouriel\system\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel...')
+#3 C:\laragon\www\Gestcouriel\system\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel...', Array, false)
+#4 C:\laragon\www\Gestcouriel\system\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\laragon\www\Gestcouriel\system\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+#6 C:\laragon\www\Gestcouriel\app\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+#7 C:\laragon\www\Gestcouriel\app\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+#8 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(941): App\Controllers\CourielController->index()
+#9 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+#10 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\laragon\www\Gestcouriel\index.php(79): CodeIgniter\CodeIgniter->run()
+#12 {main}
+CRITICAL - 2025-01-16 13:25:26 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\BaseConnection.php on line 647.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 2 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 5 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 6 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-01-16 13:25:26 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 311.
+ 1 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 2 SYSTEMPATH\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 4 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 7 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 8 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+ 9 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+10 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-01-16 13:25:26 --> [Caused by] mysqli_sql_exception: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 306.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(306): mysqli->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 5 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 7 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 8 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 9 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+10 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+11 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ERROR - 2025-01-16 13:25:43 --> mysqli_sql_exception: Unknown column 'couriel.idService' in 'on clause' in C:\laragon\www\Gestcouriel\system\Database\MySQLi\Connection.php:306
+Stack trace:
+#0 C:\laragon\www\Gestcouriel\system\Database\MySQLi\Connection.php(306): mysqli->query('SELECT `couriel...', 0)
+#1 C:\laragon\www\Gestcouriel\system\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel...')
+#2 C:\laragon\www\Gestcouriel\system\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel...')
+#3 C:\laragon\www\Gestcouriel\system\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel...', Array, false)
+#4 C:\laragon\www\Gestcouriel\system\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\laragon\www\Gestcouriel\system\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+#6 C:\laragon\www\Gestcouriel\app\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+#7 C:\laragon\www\Gestcouriel\app\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+#8 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(941): App\Controllers\CourielController->index()
+#9 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+#10 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\laragon\www\Gestcouriel\index.php(79): CodeIgniter\CodeIgniter->run()
+#12 {main}
+CRITICAL - 2025-01-16 13:25:43 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\BaseConnection.php on line 647.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 2 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 5 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 6 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-01-16 13:25:43 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 311.
+ 1 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 2 SYSTEMPATH\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 4 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 7 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 8 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+ 9 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+10 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-01-16 13:25:43 --> [Caused by] mysqli_sql_exception: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 306.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(306): mysqli->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 5 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 7 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 8 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 9 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+10 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+11 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ERROR - 2025-01-16 13:27:15 --> mysqli_sql_exception: Unknown column 'couriel.idService' in 'on clause' in C:\laragon\www\Gestcouriel\system\Database\MySQLi\Connection.php:306
+Stack trace:
+#0 C:\laragon\www\Gestcouriel\system\Database\MySQLi\Connection.php(306): mysqli->query('SELECT `couriel...', 0)
+#1 C:\laragon\www\Gestcouriel\system\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel...')
+#2 C:\laragon\www\Gestcouriel\system\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel...')
+#3 C:\laragon\www\Gestcouriel\system\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel...', Array, false)
+#4 C:\laragon\www\Gestcouriel\system\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\laragon\www\Gestcouriel\system\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+#6 C:\laragon\www\Gestcouriel\app\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+#7 C:\laragon\www\Gestcouriel\app\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+#8 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(941): App\Controllers\CourielController->index()
+#9 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+#10 C:\laragon\www\Gestcouriel\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\laragon\www\Gestcouriel\index.php(79): CodeIgniter\CodeIgniter->run()
+#12 {main}
+CRITICAL - 2025-01-16 13:27:15 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\BaseConnection.php on line 647.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 2 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 5 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 6 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-01-16 13:27:15 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 311.
+ 1 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 2 SYSTEMPATH\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 4 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 7 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 8 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+ 9 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+10 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-01-16 13:27:15 --> [Caused by] mysqli_sql_exception: Unknown column 'couriel.idService' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 306.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(306): mysqli->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1613): CodeIgniter\Database\BaseConnection->query('SELECT `couriel`.*, `user`.`nom_user` as `nomUser`, `service`.`labelService`, `type`.`labelType`, `dest`.`nom_user` as `nomDest`
+FROM `couriel`
+JOIN `user` ON `user`.`id_user` = `couriel`.`id_user`
+JOIN `service` ON `service`.`idService` = `couriel`.`idService`
+JOIN `type` ON `type`.`idType` = `couriel`.`idType`
+LEFT JOIN `user` as `dest` ON `dest`.`id_user` = `couriel`.`userDest`', [], false)
+ 5 SYSTEMPATH\Model.php(242): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\BaseModel.php(638): CodeIgniter\Model->doFindAll(0, 0)
+ 7 APPPATH\Models\CourielModel.php(26): CodeIgniter\BaseModel->findAll()
+ 8 APPPATH\Controllers\CourielController.php(20): App\Models\CourielModel->getCouriels()
+ 9 SYSTEMPATH\CodeIgniter.php(941): App\Controllers\CourielController->index()
+10 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CourielController))
+11 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+INFO - 2025-01-16 13:33:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-16 13:36:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-16 13:36:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
